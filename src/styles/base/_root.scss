@@ -1,0 +1,55 @@
+@use '../abstracts' as *;
+
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $fonts {
+    --font-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $font-weights {
+    --fw-#{$name}: #{$value};
+  }
+
+  @each $name, $px in $font-sizes {
+    --fs-#{$name}: #{rem($px)};
+  }
+
+  @each $name, $value in $line-heights {
+    --lh-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $letter-spacings {
+    --ls-#{$name}: #{$value};
+  }
+
+  @each $name, $px in $radii {
+    --radius-#{$name}: #{rem($px)};
+  }
+
+  @each $name, $px in $spaces {
+    --space-#{$name}: #{rem($px)};
+  }
+
+  --grid-cols: 2;
+  --grid-gutter: #{rem(20)};
+  --grid-margin: #{rem(20)};
+}
+
+@include mq(md) {
+  :root {
+    --grid-cols: 6;
+    --grid-gutter: #{rem(24)};
+    --grid-margin: #{rem(72)};
+  }
+}
+
+@include mq(lg) {
+  :root {
+    --grid-cols: 12;
+    --grid-gutter: #{rem(24)};
+    --grid-margin: #{rem(120)};
+  }
+}

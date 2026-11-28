@@ -1,0 +1,57 @@
+$colors: (
+  'text': #292929,
+  'text-soft': #3e3e3e,
+  'text-dark': #111,
+  'label': #9fadc2,
+  'field': #f8f8fa,
+  'placeholder': #7e7e83,
+  'border-hover': #d5d7de,
+  'error': #b3261e,
+  'menu-bg': #e8eff9,
+  'white': #fff,
+);
+$fonts: (
+  'base': (
+    'Inter',
+    arial,
+    sans-serif,
+  ),
+);
+$font-weights: (
+  'regular': 400,
+  'bold': 700,
+  'extrabold': 800,
+);
+$font-sizes: (
+  'xs': 12,
+  'sm': 14,
+  'md': 16,
+  'lg': 24,
+  'xl': 32,
+  '2xl': 40,
+  '3xl': 48,
+);
+$line-heights: (
+  'tight': 1,
+  'base': 1.4,
+);
+$letter-spacings: (
+  'wide': 2px,
+  'tight': -1.5px,
+);
+$radii: (
+  'card': 16,
+  'pill': 40,
+);
+$spaces: (
+  '1': 8,
+  '2': 16,
+  '3': 24,
+  '4': 32,
+  '5': 40,
+  '6': 48,
+  '8': 64,
+  '12': 96,
+  '15': 120,
+);
+$page-max-width: 1260px;
