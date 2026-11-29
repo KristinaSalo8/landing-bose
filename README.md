@@ -50,3 +50,23 @@ npm run lint       # Stylelint (SCSS) + Prettier --check
 | `contact`                     | секція «Contact us»                                                  |
 | `banner`                      | нижній повноширинний банер                                           |
 | `u-visually-hidden` (utility) | приховані `label` полів форми                                        |
+
+## Архітектура стилів
+
+```
+src/styles/
+├─ main.scss          #єдина точка входу
+├─ layers/            #оголошення порядку шарів: @layer reset, base, layout, components, utilities;
+├─ abstracts/         #змінні, брейкпоінти, функції, міксини
+├─ reset/             #скидання стилів браузера         @layer reset
+├─ base/              #:root (custom properties), body, a  @layer base
+├─ layout/            #l-grid, l-header, l-section     @layer layout
+├─ components/        #БЕМ-блоки: один блок, один файл @layer components
+└─ utilities/         #допоміжні класи (u-...)         @layer utilities
+```
+
+**Іменування.**
+BEM: `block`, `block__element`, `block--modifier`, `block__element--modifier`. Елемент елемента не створюється. Layout-класи мають префікс `l-`, утиліти `u-`. Правила перевіряє Stylelint.
+
+**Порядок каскаду.**
+Порядок шарів оголошується один раз на початку `main.scss` (через `@use 'layers'`): `reset → base → layout → components → utilities`. Кожен partial обгортає свої правила у відповідний `@layer`. Пізніший шар завжди сильніший за ранній, незалежно від специфічності селектора, тож правило з `utilities` перемагає правило з `components`. Стилів поза шарами немає. Правила без шару мали б вищий пріоритет за всі шари.
