@@ -1,0 +1,32 @@
+@use '../abstracts' as *;
+
+@layer layout {
+  .l-grid {
+    --debug-col: calc(
+      (100% - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols)
+    );
+
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    max-width: $page-max-width;
+    padding-inline: var(--grid-margin);
+    margin-inline: auto;
+
+    &--debug::before {
+      content: '';
+      position: absolute;
+      inset: 0 var(--grid-margin);
+      z-index: 100;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to right,
+        rgb(255 0 80 / 15%) 0,
+        rgb(255 0 80 / 15%) var(--debug-col),
+        transparent var(--debug-col),
+        transparent calc(var(--debug-col) + var(--grid-gutter))
+      );
+    }
+  }
+}
