@@ -4,8 +4,12 @@ import sharp from 'sharp';
 
 const SOURCE_DIR = 'src/assets/images-src';
 const OUTPUT_DIR = 'src/assets/images';
-const WIDTHS = [400, 800];
-const RATIOS = { work: 632 / 800, journal: 1 };
+const WIDTHS = {
+  hero: [640, 1280, 2520],
+  banner: [640, 1280, 2520],
+  product: [400, 800, 1344],
+  category: [400, 800, 1344],
+};
 
 const FORMATS = [
   { ext: 'avif', format: 'avif', options: { quality: 50 } },
@@ -21,22 +25,23 @@ const files = (await readdir(SOURCE_DIR)).filter((file) =>
 
 for (const file of files) {
   const name = path.parse(file).name;
-  const ratio = RATIOS[name.split('-')[0]];
+  const widths = WIDTHS[name.split('-')[0]];
 
-  if (!ratio) {
+  if (!widths) {
     console.warn(`Пропущено ${file}: невідомий префікс назви`);
     continue;
   }
 
-  for (const width of WIDTHS) {
-    const height = Math.round(width * ratio);
+  const source = path.join(SOURCE_DIR, file);
+  const { width: sourceWidth } = await sharp(source).metadata();
 
+  for (const width of widths.filter((w) => w <= sourceWidth)) {
     for (const { ext, format, options } of FORMATS) {
-      await sharp(path.join(SOURCE_DIR, file))
-        .resize(width, height, { fit: 'cover' })
+      await sharp(source)
+        .resize({ width })
         .toFormat(format, options)
         .toFile(path.join(OUTPUT_DIR, `${name}-${width}.${ext}`));
     }
   }
-  console.log(`Готово: ${name}`);
+  console.log(`Готово: ${name} (оригінал ${sourceWidth}px)`);
 }
