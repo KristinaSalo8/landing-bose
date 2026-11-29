@@ -34,8 +34,11 @@ for (const file of files) {
 
   const source = path.join(SOURCE_DIR, file);
   const { width: sourceWidth } = await sharp(source).metadata();
+  const sizes = [
+    ...new Set([...widths.filter((w) => w < sourceWidth), sourceWidth]),
+  ];
 
-  for (const width of widths.filter((w) => w <= sourceWidth)) {
+  for (const width of sizes) {
     for (const { ext, format, options } of FORMATS) {
       await sharp(source)
         .resize({ width })
