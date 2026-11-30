@@ -1,0 +1,12 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .contact-form {
+    display: grid;
+    gap: rem(16);
+
+    &__submit {
+      margin-top: rem(16);
+    }
+  }
+}

@@ -1,0 +1,30 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .contacts {
+    display: grid;
+    gap: rem(24);
+    align-content: start;
+
+    &__item {
+      display: grid;
+      gap: rem(8);
+      align-content: start;
+    }
+
+    &__label {
+      font-size: rem(14);
+      line-height: 1.4;
+      color: var(--color-label);
+    }
+
+    &__value {
+      line-height: 1.4;
+      color: var(--color-text-soft);
+    }
+
+    &__link:hover {
+      text-decoration: underline;
+    }
+  }
+}

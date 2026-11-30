@@ -1,0 +1,40 @@
+section#contacts.contact.l-section(aria-labelledby='contact-title')
+  .contact__grid.l-grid
+    h2#contact-title.section-title.contact__title Contact us
+    form.contact-form.contact__form(action='#contacts', method='get')
+      label.u-visually-hidden(for='name') Name
+      input#name.field(
+        type='text',
+        name='name',
+        placeholder='Name',
+        autocomplete='name',
+        required
+      )
+      label.u-visually-hidden(for='email') Email
+      input#email.field(
+        type='email',
+        name='email',
+        placeholder='Email',
+        autocomplete='email',
+        required
+      )
+      label.u-visually-hidden(for='message') Message
+      textarea#message.field.field--textarea(
+        name='message',
+        placeholder='Message',
+        rows='6',
+        required
+      )
+      button.btn.contact-form__submit(type='submit') Send
+    dl.contacts.contact__info
+      .contacts__item
+        dt.contacts__label Phone
+        dd.contacts__value
+          a.contacts__link(href=`tel:${contacts.phoneHref}`)= contacts.phone
+      .contacts__item
+        dt.contacts__label Email
+        dd.contacts__value
+          a.contacts__link(href=`mailto:${contacts.email}`)= contacts.email
+      .contacts__item
+        dt.contacts__label Address
+        dd.contacts__value!= contacts.address.join('<br>')
