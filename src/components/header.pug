@@ -43,3 +43,19 @@ header.l-header.l-header--overlay
             rx='1.333',
             fill='currentColor'
           )
+
+nav#menu.menu(aria-label='Main menu')
+  .l-header
+    .l-header__inner.l-grid
+      +logo
+      .l-header__actions
+        a.close(href='#top', aria-label='Close menu')
+          +icon('close')
+  .menu__body.l-grid
+    ul.menu__list
+      each item in navItems
+        li.menu__item
+          a.menu__link(href=item.href)= item.text
+    .menu__call
+      a.menu__phone(href=`tel:${contacts.phoneHref}`)= contacts.phone
+      a.menu__cta(href=`tel:${contacts.phoneHref}`) Call to order

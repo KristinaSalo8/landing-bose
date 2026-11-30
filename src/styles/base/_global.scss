@@ -1,6 +1,10 @@
 @use '../abstracts' as *;
 
 @layer base {
+  html:has(.menu:target) {
+    overflow: hidden;
+  }
+
   body {
     font-family: var(--font-base);
     font-size: var(--fs-md);

@@ -1,0 +1,73 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    overflow-y: auto;
+    background: var(--color-menu-bg);
+
+    &:target {
+      display: block;
+    }
+
+    &__body {
+      padding-block: rem(32);
+
+      @include mq(md) {
+        padding-top: rem(56);
+      }
+    }
+
+    &__list {
+      display: grid;
+      grid-column: 1 / -1;
+      gap: rem(32);
+    }
+
+    &__link {
+      display: block;
+      width: fit-content;
+      font-size: rem(22);
+      font-weight: 700;
+      line-height: rem(22);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+
+      &:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: rem(8);
+      }
+    }
+
+    &__call {
+      display: flex;
+      flex-direction: column;
+      grid-column: 1 / -1;
+      align-items: flex-start;
+      margin-top: rem(40);
+    }
+
+    &__phone {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: rem(27);
+      text-transform: uppercase;
+    }
+
+    &__cta {
+      margin-top: rem(16);
+      font-size: rem(12);
+      font-weight: 700;
+      line-height: rem(16);
+      text-decoration: underline;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration-thickness: 1px;
+      text-underline-offset: rem(8);
+    }
+  }
+}

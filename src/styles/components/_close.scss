@@ -1,0 +1,10 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .close {
+    display: grid;
+    place-items: center;
+
+    @include icon-size;
+  }
+}
