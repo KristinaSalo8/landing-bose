@@ -1,0 +1,34 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .recommended {
+    &__grid {
+      row-gap: rem(40);
+    }
+
+    &__title {
+      grid-column: 1 / -1;
+      margin-bottom: rem(8);
+
+      @include mq(md) {
+        margin-bottom: rem(24);
+      }
+    }
+
+    &__list {
+      display: contents;
+    }
+
+    &__item {
+      grid-column: 1 / -1;
+
+      @include mq(md) {
+        grid-column: 2 / span 4;
+      }
+
+      @include mq(lg) {
+        grid-column: span 4;
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 - const hero = { desktop: [640, 1280, 2520], tablet: [640, 1280, 1488], mobile: [640] };
-- const imageSizes = { hero, banner: hero, product: [400, 784], 'category-wide': [400, 800, 1344], 'category-narrow': [400, 648] };
+- const imageSizes = { hero, banner: hero };
+- const itemSizes = { 'product-1': [400, 784], 'product-2': [400, 784], 'product-3': [400, 784], 'category-1': [400, 800, 1344], 'category-2': [400, 648], 'category-3': [400, 800, 1344], 'category-4': [400, 648], 'category-5': [400, 648], 'category-6': [400, 800, 1344] };
 mixin art-picture(prefix, alt, width, height, pictureClass, imgClass, eager)
   - const variants = [{ suffix: 'desktop', media: '(min-width: 1260px)' }, { suffix: 'tablet', media: '(min-width: 744px)' }, { suffix: 'mobile', media: null }];
   - const srcset = (suffix, ext) => imageSizes[prefix][suffix].map((w) => `/src/assets/images/${prefix}-${suffix}-${w}.${ext} ${w}w`).join(', ');
@@ -20,5 +21,22 @@ mixin art-picture(prefix, alt, width, height, pictureClass, imgClass, eager)
       height=height,
       loading=eager ? false : 'lazy',
       fetchpriority=eager ? 'high' : false,
+      decoding='async'
+    )
+mixin picture(name, alt, width, height, sizes, imgClass, lazy = true)
+  - const widths = itemSizes[name];
+  - const srcset = (ext) => widths.map((w) => `/src/assets/images/${name}-${w}.${ext} ${w}w`).join(', ');
+  picture
+    source(type='image/avif', srcset=srcset('avif'), sizes=sizes)
+    source(type='image/webp', srcset=srcset('webp'), sizes=sizes)
+    img(
+      class=imgClass,
+      src=`/src/assets/images/${name}-${widths[widths.length - 1]}.jpg`,
+      srcset=srcset('jpg'),
+      sizes=sizes,
+      alt=alt,
+      width=width,
+      height=height,
+      loading=lazy ? 'lazy' : false,
       decoding='async'
     )

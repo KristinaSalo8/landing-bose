@@ -1,0 +1,29 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .product-card {
+    &__img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    &__name {
+      margin-top: rem(32);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    &__type {
+      margin-top: rem(8);
+      line-height: 1.4;
+    }
+
+    &__price {
+      margin-top: rem(12);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+  }
+}

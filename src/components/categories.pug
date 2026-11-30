@@ -1,0 +1,20 @@
+section#categories.browse.l-section(aria-labelledby='browse-title')
+  .browse__grid.l-grid
+    h2#browse-title.section-title.browse__title
+      | Browse Bose
+      br
+      | products by category
+    each category in categories
+      article.category
+        each image in category.images
+          .category__media(class=`category__media--${image.size}`)
+            +picture(
+              image.name,
+              image.alt,
+              image.size === 'wide' ? 672 : 324,
+              324,
+              categorySizes[image.size],
+              'category__img',
+            )
+        h3.category__title= category.title
+    a.btn.browse__more(href='#categories') View all

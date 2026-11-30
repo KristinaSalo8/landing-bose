@@ -1,0 +1,15 @@
+@use '../abstracts' as *;
+
+@layer layout {
+  .l-section {
+    margin-top: var(--section-gap);
+
+    &--after-hero {
+      margin-top: rem(64);
+
+      @include mq(md) {
+        margin-top: var(--section-gap);
+      }
+    }
+  }
+}
