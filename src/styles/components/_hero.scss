@@ -1,0 +1,69 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .hero {
+    position: relative;
+    height: rem(568);
+
+    @include mq(md) {
+      height: rem(992);
+    }
+
+    @include mq(lg) {
+      height: rem(720);
+    }
+
+    &__picture {
+      position: absolute;
+      inset: 0;
+    }
+
+    &__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    &__inner {
+      position: relative;
+      align-content: end;
+      height: 100%;
+      padding-bottom: rem(40);
+
+      @include mq(md) {
+        padding-bottom: rem(64);
+      }
+    }
+
+    &__waves {
+      grid-column: 1 / -1;
+      margin-bottom: rem(24);
+
+      @include mq(md) {
+        margin-bottom: rem(32);
+      }
+    }
+
+    &__title {
+      grid-column: 1 / -1;
+      font-size: rem(32);
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1.5px;
+
+      @include mq(md) {
+        font-size: rem(40);
+      }
+
+      @include mq(lg) {
+        font-size: rem(48);
+      }
+    }
+
+    &__line {
+      display: block;
+    }
+  }
+}

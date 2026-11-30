@@ -37,6 +37,7 @@
     --grid-cols: 2;
     --grid-gutter: #{rem(20)};
     --grid-margin: #{rem(20)};
+    --section-gap: #{rem(96)};
   }
 
   @include mq(md) {
@@ -44,6 +45,7 @@
       --grid-cols: 6;
       --grid-gutter: #{rem(24)};
       --grid-margin: #{rem(72)};
+      --section-gap: #{rem(120)};
     }
   }
 

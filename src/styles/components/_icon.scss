@@ -12,5 +12,9 @@
     &--close {
       @include glyph(21, 21);
     }
+
+    &--waves {
+      @include glyph(63, 76);
+    }
   }
 }

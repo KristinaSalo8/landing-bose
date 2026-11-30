@@ -1,0 +1,24 @@
+- const hero = { desktop: [640, 1280, 2520], tablet: [640, 1280, 1488], mobile: [640] };
+- const imageSizes = { hero, banner: hero, product: [400, 784], 'category-wide': [400, 800, 1344], 'category-narrow': [400, 648] };
+mixin art-picture(prefix, alt, width, height, pictureClass, imgClass, eager)
+  - const variants = [{ suffix: 'desktop', media: '(min-width: 1260px)' }, { suffix: 'tablet', media: '(min-width: 744px)' }, { suffix: 'mobile', media: null }];
+  - const srcset = (suffix, ext) => imageSizes[prefix][suffix].map((w) => `/src/assets/images/${prefix}-${suffix}-${w}.${ext} ${w}w`).join(', ');
+  picture(class=pictureClass)
+    each variant in variants
+      each ext in ['avif', 'webp']
+        source(
+          type=`image/${ext}`,
+          media=variant.media,
+          srcset=srcset(variant.suffix, ext),
+          sizes='100vw'
+        )
+    img(
+      class=imgClass,
+      src=`/src/assets/images/${prefix}-mobile-640.jpg`,
+      alt=alt,
+      width=width,
+      height=height,
+      loading=eager ? false : 'lazy',
+      fetchpriority=eager ? 'high' : false,
+      decoding='async'
+    )
