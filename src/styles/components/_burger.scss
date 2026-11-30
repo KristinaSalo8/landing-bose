@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .burger {
+    display: grid;
+    place-items: center;
+
+    @include icon-size;
+
+    &__icon {
+      @include glyph(24, 16);
+    }
+
+    &__line {
+      transition: width 0.2s;
+    }
+
+    &:hover &__line--top,
+    &:focus-visible &__line--top {
+      width: 17.33px;
+    }
+
+    &:hover &__line--bottom,
+    &:focus-visible &__line--bottom {
+      width: 12px;
+    }
+  }
+}

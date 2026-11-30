@@ -1,0 +1,13 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .logo {
+    display: block;
+    width: rem(125);
+    height: auto;
+
+    @include mq(md) {
+      width: rem(188);
+    }
+  }
+}

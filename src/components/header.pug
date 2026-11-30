@@ -1,0 +1,45 @@
+mixin logo
+  a.l-header__logo(href='#top')
+    img.logo(
+      src='/src/assets/icons/logo.svg',
+      alt='Bose — home',
+      width='188',
+      height='24'
+    )
+
+header.l-header.l-header--overlay
+  .l-header__inner.l-grid
+    +logo
+    .l-header__actions
+      a.phone(href=`tel:${contacts.phoneHref}`, aria-label='Call us')
+        span.phone__number= contacts.phoneHeader
+        span.phone__icon
+          +icon('phone')
+      a.burger(href='#menu', aria-label='Open menu', aria-controls='menu')
+        svg.burger__icon(
+          width='24',
+          height='16',
+          viewBox='0 0 24 16',
+          aria-hidden='true',
+          focusable='false'
+        )
+          rect.burger__line.burger__line--top(
+            width='24',
+            height='2.667',
+            rx='1.333',
+            fill='currentColor'
+          )
+          rect.burger__line(
+            y='6.667',
+            width='24',
+            height='2.667',
+            rx='1.333',
+            fill='currentColor'
+          )
+          rect.burger__line.burger__line--bottom(
+            y='13.333',
+            width='24',
+            height='2.667',
+            rx='1.333',
+            fill='currentColor'
+          )

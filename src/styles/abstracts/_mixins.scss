@@ -1,3 +1,6 @@
+@use 'breakpoints' as *;
+@use 'functions' as *;
+
 @mixin focus-ring($color: var(--color-text), $offset: 0) {
   outline: 2px solid $color;
   outline-offset: $offset;
@@ -10,4 +13,24 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@mixin icon-size {
+  width: rem(24);
+  height: rem(24);
+
+  @include mq(md) {
+    width: rem(32);
+    height: rem(32);
+  }
+}
+
+@mixin glyph($width, $height) {
+  width: rem($width * 0.75);
+  height: rem($height * 0.75);
+
+  @include mq(md) {
+    width: rem($width);
+    height: rem($height);
+  }
 }

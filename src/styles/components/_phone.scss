@@ -1,0 +1,31 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .phone {
+    display: flex;
+    gap: rem(8);
+    align-items: center;
+
+    &__number {
+      display: none;
+      font-size: rem(12);
+      font-weight: 700;
+      line-height: rem(16);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    &__icon {
+      display: grid;
+      place-items: center;
+
+      @include icon-size;
+    }
+
+    &:hover &__number,
+    &:focus-visible &__number {
+      display: block;
+    }
+  }
+}

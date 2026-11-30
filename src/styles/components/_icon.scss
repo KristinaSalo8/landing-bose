@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .icon {
+    display: block;
+    flex-shrink: 0;
+
+    &--phone {
+      @include glyph(24, 24);
+    }
+
+    &--close {
+      @include glyph(21, 21);
+    }
+  }
+}

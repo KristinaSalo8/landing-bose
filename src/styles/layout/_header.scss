@@ -1,0 +1,43 @@
+@use '../abstracts' as *;
+
+@layer layout {
+  .l-header {
+    &--overlay {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 10;
+    }
+
+    &__inner {
+      align-items: center;
+      padding-block: rem(24);
+
+      @include mq(md) {
+        padding-block: rem(32);
+      }
+    }
+
+    &__logo {
+      display: block;
+      grid-column: 1 / span 1;
+      justify-self: start;
+
+      @include mq(md) {
+        grid-column: 1 / span 3;
+      }
+    }
+
+    &__actions {
+      display: flex;
+      grid-column: 2 / 3;
+      gap: rem(24);
+      align-items: center;
+      justify-self: end;
+
+      @include mq(md) {
+        grid-column: 4 / -1;
+        gap: rem(32);
+      }
+    }
+  }
+}
