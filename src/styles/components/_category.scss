@@ -34,6 +34,7 @@
       width: 100%;
       height: rem(130);
       object-fit: cover;
+      object-position: var(--object-position, center);
 
       @include mq(md) {
         height: rem(184);

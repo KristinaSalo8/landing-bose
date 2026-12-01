@@ -23,7 +23,7 @@ mixin art-picture(prefix, alt, width, height, pictureClass, imgClass, eager)
       fetchpriority=eager ? 'high' : false,
       decoding='async'
     )
-mixin picture(name, alt, width, height, sizes, imgClass, lazy = true)
+mixin picture(name, alt, width, height, sizes, imgClass, lazy = true, position)
   - const widths = itemSizes[name];
   - const srcset = (ext) => widths.map((w) => `/src/assets/images/${name}-${w}.${ext} ${w}w`).join(', ');
   picture
@@ -31,6 +31,7 @@ mixin picture(name, alt, width, height, sizes, imgClass, lazy = true)
     source(type='image/webp', srcset=srcset('webp'), sizes=sizes)
     img(
       class=imgClass,
+      style=position ? `--object-position: ${position}` : false,
       src=`/src/assets/images/${name}-${widths[widths.length - 1]}.jpg`,
       srcset=srcset('jpg'),
       sizes=sizes,
