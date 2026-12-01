@@ -76,3 +76,24 @@ BEM: `block`, `block__element`, `block--modifier`, `block__element--modifier`. �
 | 320 px                  | 744 px                  | 1260 px                   |
 | ----------------------- | ----------------------- | ------------------------- |
 | ![320](docs/pp-320.png) | ![744](docs/pp-744.png) | ![1260](docs/pp-1260.png) |
+
+## Валідація та продуктивність
+
+Демо: https://kristinasalo8.github.io/landing-bose/
+
+### W3C Validator
+
+![W3C Validator](docs/w3c.png)
+
+### PageSpeed Insights
+
+| Мобільна версія                      | Десктопна версія                       |
+| ------------------------------------ | -------------------------------------- |
+| ![Mobile](docs/pagespeed-mobile.png) | ![Desktop](docs/pagespeed-desktop.png) |
+
+|                | Mobile | Desktop |
+| -------------- | ------ | ------- |
+| Performance    | 93     | 100     |
+| Accessibility  | 97     | 97      |
+| Best Practices | 100    | 100     |
+| SEO            | 100    | 100     |
