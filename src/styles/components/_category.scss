@@ -49,10 +49,11 @@
       margin-top: rem(16);
       font-size: rem(16);
       font-weight: 700;
-      line-height: 1.4;
+      line-height: rem(22);
 
       @include mq(md) {
         font-size: rem(24);
+        line-height: 1.4;
       }
     }
   }
