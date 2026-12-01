@@ -71,6 +71,27 @@ BEM: `block`, `block__element`, `block--modifier`, `block__element--modifier`. �
 **Порядок каскаду.**
 Порядок шарів оголошується один раз на початку `main.scss` (через `@use 'layers'`): `reset → base → layout → components → utilities`. Кожен partial обгортає свої правила у відповідний `@layer`. Пізніший шар завжди сильніший за ранній, незалежно від специфічності селектора, тож правило з `utilities` перемагає правило з `components`. Стилів поза шарами немає. Правила без шару мали б вищий пріоритет за всі шари.
 
+## Модульна сітка
+
+Сітка реалізована на CSS Grid в одному класі `l-grid`. Кількість колонок, проміжок і поля задаються custom properties (`--grid-cols`, `--grid-gutter`, `--grid-margin`) в `base/_root.scss` і змінюються в медіазапитах (mobile-first).
+
+| Брейкпоінт | Колонок | Ширина колонки | Проміжок (gutter) | Поле (margin) | Перевірка                    |
+| ---------- | ------- | -------------- | ----------------- | ------------- | ---------------------------- |
+| 320 px     | 2       | 130 px         | 20 px             | 20 px         | 2·130 + 20 + 2·20 = 320      |
+| 744 px     | 6       | 80 px          | 24 px             | 72 px         | 6·80 + 5·24 + 2·72 = 744     |
+| 1260 px    | 12      | 63 px          | 24 px             | 120 px        | 12·63 + 11·24 + 2·120 = 1260 |
+
+```scss
+.l-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  padding-inline: var(--grid-margin);
+  max-width: rem(1260);
+  margin-inline: auto;
+}
+```
+
 ## Pixel Perfect
 
 | 320 px                  | 744 px                  | 1260 px                   |
