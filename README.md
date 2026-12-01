@@ -102,8 +102,6 @@ BEM: `block`, `block__element`, `block--modifier`, `block__element--modifier`. �
 
 ## Валідація та продуктивність
 
-Демо: https://kristinasalo8.github.io/landing-bose/
-
 ### W3C Validator
 
 ![W3C Validator](docs/w3c.png)
